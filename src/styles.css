@@ -1,0 +1,166 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-cork: var(--cork);
+  --color-cork-dark: var(--cork-dark);
+  --color-paper: var(--paper);
+  --color-sticky-yellow: var(--sticky-yellow);
+  --color-sticky-pink: var(--sticky-pink);
+  --color-sticky-mint: var(--sticky-mint);
+  --color-sticky-blue: var(--sticky-blue);
+  --color-ink: var(--ink);
+  --color-accent-red: var(--accent-red);
+  --color-accent-blue: var(--accent-blue);
+  --color-accent-green: var(--accent-green);
+
+  --font-display: "Press Start 2P", "Courier New", monospace;
+  --font-body: "VT323", "Courier New", monospace;
+}
+
+:root {
+  --radius: 0;
+  --background: #b8804a;
+  --foreground: #1a1a1a;
+  --card: #f4e9c8;
+  --card-foreground: #1a1a1a;
+  --popover: #f4e9c8;
+  --popover-foreground: #1a1a1a;
+  --primary: #1a1a1a;
+  --primary-foreground: #f4e9c8;
+  --secondary: #ffd84d;
+  --secondary-foreground: #1a1a1a;
+  --muted: #d9c79a;
+  --muted-foreground: #5a4a2a;
+  --accent: #e63946;
+  --accent-foreground: #f4e9c8;
+  --destructive: #e63946;
+  --destructive-foreground: #f4e9c8;
+  --border: #1a1a1a;
+  --input: #1a1a1a;
+  --ring: #1a1a1a;
+
+  --cork: #b8804a;
+  --cork-dark: #8a5a2b;
+  --paper: #f4e9c8;
+  --sticky-yellow: #ffd84d;
+  --sticky-pink: #ff8ab8;
+  --sticky-mint: #8aff9e;
+  --sticky-blue: #8ad4ff;
+  --ink: #1a1a1a;
+  --accent-red: #e63946;
+  --accent-blue: #3a5cff;
+  --accent-green: #2bb673;
+}
+
+.dark {
+  --background: #1a1a1a;
+  --foreground: #f4e9c8;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body {
+    background-color: var(--color-cork);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    image-rendering: pixelated;
+    -webkit-font-smoothing: none;
+    font-smooth: never;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Cork texture: tiled pixel noise */
+@utility cork-bg {
+  background-color: #b8804a;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23b8804a'/><rect x='1' y='2' width='1' height='1' fill='%238a5a2b'/><rect x='5' y='1' width='1' height='1' fill='%23a06a35'/><rect x='9' y='4' width='1' height='1' fill='%238a5a2b'/><rect x='13' y='2' width='1' height='1' fill='%23704820'/><rect x='3' y='7' width='1' height='1' fill='%23a06a35'/><rect x='11' y='9' width='1' height='1' fill='%238a5a2b'/><rect x='6' y='11' width='1' height='1' fill='%23704820'/><rect x='14' y='13' width='1' height='1' fill='%23a06a35'/><rect x='2' y='14' width='1' height='1' fill='%238a5a2b'/><rect x='8' y='6' width='1' height='1' fill='%23704820'/></svg>");
+  image-rendering: pixelated;
+}
+
+/* Hard 1-pixel stepped shadow */
+@utility pixel-shadow {
+  box-shadow:
+    2px 2px 0 0 var(--ink),
+    4px 4px 0 0 var(--ink);
+}
+@utility pixel-shadow-sm {
+  box-shadow: 2px 2px 0 0 var(--ink);
+}
+@utility pixel-border {
+  border: 2px solid var(--ink);
+}
+
+/* Stepped/torn edge — subtle clip-path that looks ripped */
+@utility torn-edge {
+  clip-path: polygon(
+    0% 4px, 4px 4px, 4px 0%, calc(100% - 8px) 0%, calc(100% - 8px) 4px, 100% 4px,
+    100% calc(100% - 6px), calc(100% - 4px) calc(100% - 6px), calc(100% - 4px) 100%,
+    6px 100%, 6px calc(100% - 4px), 0% calc(100% - 4px)
+  );
+}
+
+/* Blinking pixel cursor */
+@utility blink {
+  animation: pixel-blink 1s steps(2) infinite;
+}
+@keyframes pixel-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Marquee scroll */
+@utility marquee-track {
+  animation: marquee 30s linear infinite;
+}
+@keyframes marquee {
+  /* Removed Cursor Aura - revised visual effect */
+
+/* Masonry grid (react-masonry-css) */
+.masonry-grid {
+  display: flex;
+  margin-left: -1.5rem;
+  width: auto;
+}
+.masonry-col {
+  padding-left: 1.5rem;
+  background-clip: padding-box;
+}
+.masonry-col > * {
+  margin-bottom: 1.5rem;
+}
+
+
